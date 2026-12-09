@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-083047-8191-ThawinrakPolymatroidHStarRealRoots",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $P\\subseteq\\mathbb{R}^n$ be an integral polymatroid. With its rank function $r:2^{[n]}\\to\\mathbb{Z}_{\\ge 0}$, the polytope is\n$$P=\\left\\{x\\in\\mathbb{R}_{\\ge 0}^{n}:\\sum_{i\\in A}x_i\\le r(A)\\text{ for all }A\\subseteq[n]\\right\\}.$$\n\nLet $d=\\dim P$ be its affine dimension. The Ehrhart $h^*$-polynomial $h_P^*(t)$ is defined by\n$$\\sum_{m\\ge 0}|mP\\cap\\mathbb{Z}^{n}|t^m=\\frac{h_P^*(t)}{(1-t)^{d+1}}.$$\n\nThe conjecture is that for every such $P$, every complex zero of $h_P^*(t)$ is real.",
+          "title": "Real-rootedness of the h*-polynomial of every integral polymatroid (Thawinrak Conjecture 6.3)",
+          "value": "An affirmative answer would extend real-rootedness from the classes treated in the paper to the full class of integral polymatroids, including those that fail magic positivity."
+        },
+        "zh": {
+          "statement": "设 $P\\subseteq\\mathbb{R}^n$ 为整多拟阵，秩函数为 $r:2^{[n]}\\to\\mathbb{Z}_{\\ge 0}$。其多面体为\n$$P=\\left\\{x\\in\\mathbb{R}_{\\ge 0}^{n}:\\sum_{i\\in A}x_i\\le r(A)\\quad(A\\subseteq[n])\\right\\}.$$\n\n设 $d=\\dim P$ 为 $P$ 的仿射维数。Ehrhart $h^*$ 多项式 $h_P^*(t)$ 由下式定义。\n$$\\sum_{m\\ge 0}|mP\\cap\\mathbb{Z}^{n}|t^m=\\frac{h_P^*(t)}{(1-t)^{d+1}}.$$\n\n猜想断言，对每个这样的 $P$，$h_P^*(t)$ 的每个复根都是实数。",
+          "title": "整多拟阵的 h* 多项式的实根性（Thawinrak 猜想 6.3）",
+          "value": "若猜想成立，h* 多项式的实根性将从论文已处理的子类推广到所有整多拟阵，包括不具备 magic positivity 的整多拟阵。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Warut Thawinrak"
+        ],
+        "locator": "arXiv:2612.13314v1, §6, Conjecture 6.3, p. 24",
+        "path": "README.md",
+        "prior_credit": "Thawinrak proves real-rootedness for the preorder-filter polytopes Qτ(1,v) and for the cube-augmented polytopes P_G(y) + [0,1]^n in Corollaries 1.1 and 1.3. TrureTuring refutes the magic-positivity assertion in Conjecture 6.1 with a six-dimensional witness whose Ehrhart numerator has five distinct negative real roots.",
+        "revision": "83317742befedeeae1c24bb457f5fec680a06212",
+        "sha256": "f87cec93fefa28a56ad2519777807f009ae37a4daf22f23c6ad2d49b86cb6119"
+      },
+      "state": "preparing",
+      "target_digest": "f5e94037e90b00c246820f457b1c25d785de9bd6f7ad0fb5b1b51b94331d1b81"
+    }
+  }
 }
