@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The rank function $r:2^{[n]}\\to\\mathbb{Z}_{\\ge 0}$ is normalized, monotone, and submodular. Thus $r(\\varnothing)=0$, $r(A)\\le r(B)$ whenever $A\\subseteq B$, and $r(A\\cup B)+r(A\\cap B)\\le r(A)+r(B)$ for all $A,B\\subseteq[n]$.",
+      "id": "integral-polymatroid-rank",
+      "lean_fragment": "def thawinrakIsPolymatroidRank {n : ℕ} (r : Finset (Fin n) → ℕ) : Prop :=\n  r ∅ = 0 ∧\n    (∀ A B : Finset (Fin n), A ⊆ B → r A ≤ r B) ∧\n    (∀ A B : Finset (Fin n), r (A ∪ B) + r (A ∩ B) ≤ r A + r B)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $d=\\dim P$ be its affine dimension.",
+      "id": "affine-dimension",
+      "lean_fragment": "def thawinrakPolymatroidDimension {n : ℕ} (r : Finset (Fin n) → ℕ) : ℕ :=\n  (Finset.univ.filter fun i => 0 < r {i}).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$P=\\left\\{x\\in\\mathbb{R}_{\\ge 0}^{n}:\\sum_{i\\in A}x_i\\le r(A)\\text{ for all }A\\subseteq[n]\\right\\}.$$\n\nLet $d=\\dim P$ be its affine dimension. The Ehrhart $h^*$-polynomial $h_P^*(t)$ is defined by\n$$\\sum_{m\\ge 0}|mP\\cap\\mathbb{Z}^{n}|t^m=\\frac{h_P^*(t)}{(1-t)^{d+1}}.$$",
+      "id": "lattice-dilate-count",
+      "lean_fragment": "noncomputable def thawinrakPolymatroidEhrhartCount {n : ℕ}\n    (r : Finset (Fin n) → ℕ) (m : ℕ) : ℕ :=\n  Nat.card {x : Fin n → ℕ //\n    ∀ A : Finset (Fin n), (∑ i ∈ A, x i) ≤ m * r A}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Ehrhart $h^*$-polynomial $h_P^*(t)$ is defined by\n$$\\sum_{m\\ge 0}|mP\\cap\\mathbb{Z}^{n}|t^m=\\frac{h_P^*(t)}{(1-t)^{d+1}}.$$",
+      "id": "ehrhart-numerator",
+      "lean_fragment": "noncomputable def thawinrakPolymatroidHStar {n : ℕ}\n    (r : Finset (Fin n) → ℕ) : Polynomial ℤ :=\n  let d := thawinrakPolymatroidDimension r\n  ∑ k ∈ Finset.range (d + 1), Polynomial.monomial k\n    (∑ j ∈ Finset.range (k + 1),\n      (-1 : ℤ) ^ j * ((d + 1).choose j : ℤ) *\n        (thawinrakPolymatroidEhrhartCount r (k - j) : ℤ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture is that for every such $P$, every complex zero of $h_P^*(t)$ is real.",
+      "id": "universal-real-rootedness",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (r : Finset (Fin n) → ℕ), thawinrakIsPolymatroidRank r →\n    ∀ z : ℂ, (thawinrakPolymatroidHStar r).eval₂ (Int.castRingHom ℂ) z = 0 → z.im = 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-83317742befedeeae1c24bb457f5fec680a06212",
+  "reading": {
+    "en": {
+      "contribution": "Determine whether every zero over the complex numbers of the Ehrhart h*-polynomial of every integral polymatroid lies on the real axis. Either a universal proof or one integral polymatroid with a nonreal zero settles the conjecture.",
+      "credit": "Warut Thawinrak posed Conjecture 6.3 in arXiv:2612.13314v1, §6, page 24. His Corollaries 1.1–1.3 establish real-rootedness for subfamilies. The fixed TrureTuring declaration addresses the different magic-positivity assertion of Conjecture 6.1. Its witness has a real-rooted Ehrhart numerator.",
+      "motivation": "In §6 Thawinrak asks whether the Ehrhart numerator remains real-rooted throughout the class of integral polymatroids, including cases where magic positivity fails or the all-ones vector is absent.",
+      "statement": "Let $P\\subseteq\\mathbb{R}^n$ be an integral polymatroid. With its rank function $r:2^{[n]}\\to\\mathbb{Z}_{\\ge 0}$, the polytope is\n$$P=\\left\\{x\\in\\mathbb{R}_{\\ge 0}^{n}:\\sum_{i\\in A}x_i\\le r(A)\\text{ for all }A\\subseteq[n]\\right\\}.$$\n\nLet $d=\\dim P$ be its affine dimension. The Ehrhart $h^*$-polynomial $h_P^*(t)$ is defined by\n$$\\sum_{m\\ge 0}|mP\\cap\\mathbb{Z}^{n}|t^m=\\frac{h_P^*(t)}{(1-t)^{d+1}}.$$\n\nThe conjecture is that for every such $P$, every complex zero of $h_P^*(t)$ is real.",
+      "title": "Real-rootedness of the h*-polynomial of every integral polymatroid (Thawinrak Conjecture 6.3)"
+    },
+    "zh": {
+      "contribution": "判定所有整多拟阵的 Ehrhart h* 多项式是否只有实根。普遍性证明或一个 h* 多项式具有非实零点的整多拟阵反例均可解决猜想。",
+      "credit": "Warut Thawinrak 在 arXiv:2612.13314v1 第 6 节第 24 页提出猜想 6.3，推论 1.1–1.3 已证明若干子类的实根性。TrureTuring 的固定声明处理猜想 6.1 的魔术正性，所用反例的 Ehrhart 分子具有实根性。",
+      "motivation": "Thawinrak 在第 6 节追问 Ehrhart 分子的实根性是否覆盖所有整多拟阵，包括不具有魔术正性或不含全一向量的情形。",
+      "statement": "设 $P\\subseteq\\mathbb{R}^n$ 为整多拟阵，秩函数为 $r:2^{[n]}\\to\\mathbb{Z}_{\\ge 0}$。其多面体为\n$$P=\\left\\{x\\in\\mathbb{R}_{\\ge 0}^{n}:\\sum_{i\\in A}x_i\\le r(A)\\quad(A\\subseteq[n])\\right\\}.$$\n\n设 $d=\\dim P$ 为 $P$ 的仿射维数。Ehrhart $h^*$ 多项式 $h_P^*(t)$ 由下式定义。\n$$\\sum_{m\\ge 0}|mP\\cap\\mathbb{Z}^{n}|t^m=\\frac{h_P^*(t)}{(1-t)^{d+1}}.$$\n\n猜想断言，对每个这样的 $P$，$h_P^*(t)$ 的每个复根都是实数。",
+      "title": "整多拟阵的 h* 多项式的实根性（Thawinrak 猜想 6.3）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-083047-8191-ThawinrakPolymatroidHStarRealRoots",
+  "review_scope": {
+    "boundary_cases": "Zero singleton ranks force zero coordinates and reduce the affine dimension. The zero-dimensional polymatroid, including the empty ground set, has one lattice point at every dilation and h* equal to 1. The zero dilate of every admissible polymatroid has one lattice point.",
+    "correspondence": {
+      "conclusion": "After casting the Ehrhart numerator’s integer coefficients into the complex numbers, every zero of its evaluation has imaginary part zero. This is the exact positive assertion in Conjecture 6.3.",
+      "correspondence": "Dilating the rank inequalities gives the finite counts for the paper’s series. The binomial convolution multiplies that series by (1−t)^(d+1), and the degree bound stated in the paper makes the coefficients through d the entire numerator.",
+      "definitions": "A normalized monotone submodular natural-valued rank function defines the integral polymatroid by its subset inequalities. The number of positive singleton ranks gives its affine dimension, and the dilated inequalities count its nonnegative integer points.",
+      "hypotheses": "The proposition ranges over finite ground sets with integral rank and imposes only normalization, monotonicity and submodularity. The paper’s discussion immediately before Conjecture 6.3 explicitly includes cases where the all-ones vector is absent or magic positivity fails.",
+      "reviewer": "site-review-jqUgPBsFzg27Om1sU8rfcbnpnhf8496VJDnxyN0WJ04",
+      "scope": "Conjecture 6.3 applies to all integral polymatroids. Corollaries 1.1–1.3 handle subfamilies, Conjecture 6.1 asks for magic positivity on a bipartite family, and Problem 6.4 requests combinatorial interpretations of magic coefficients.",
+      "source_statement": "Thawinrak’s arXiv:2612.13314v1, §6, Conjecture 6.3 on page 24 asserts that the h*-polynomial of every integral polymatroid has only real roots. The generating series and its dimension convention are on pages 1 and 4."
+    },
+    "dependencies": "The correspondence uses the standard rank-polytope characterization of integral polymatroids, the Ehrhart numerator degree bound and generating series on pages 1 and 4, and the binomial theorem. The frozen Lean definitions use only the listed Mathlib imports.",
+    "domains": "Fin n indexes the finite ground set, finite subsets are represented by Finset, lattice vectors by natural-coordinate functions, Ehrhart numerators by integer polynomials, and their roots are quantified over the complex numbers.",
+    "nonvacuity": "The all-zero rank is admissible in every ambient dimension, and intervals with positive integral length give nontrivial admissible examples. The constant coefficient of each numerator is the zero-dilate count 1, and the interval [0,2] gives h* = 1+t with an actual root.",
+    "preparer": "site-publication-83317742befedeeae1c24bb457f5fec680a06212",
+    "reviewer": "site-review-jqUgPBsFzg27Om1sU8rfcbnpnhf8496VJDnxyN0WJ04",
+    "source_sha256": "f87cec93fefa28a56ad2519777807f009ae37a4daf22f23c6ad2d49b86cb6119",
+    "target_digest": "f5e94037e90b00c246820f457b1c25d785de9bd6f7ad0fb5b1b51b94331d1b81"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Warut Thawinrak"
+    ],
+    "locator": "arXiv:2612.13314v1, §6, Conjecture 6.3, p. 24",
+    "path": "README.md",
+    "prior_credit": "Thawinrak proves real-rootedness for the preorder-filter polytopes Qτ(1,v) and for the cube-augmented polytopes P_G(y) + [0,1]^n in Corollaries 1.1 and 1.3. TrureTuring refutes the magic-positivity assertion in Conjecture 6.1 with a six-dimensional witness whose Ehrhart numerator has five distinct negative real roots.",
+    "revision": "83317742befedeeae1c24bb457f5fec680a06212",
+    "sha256": "f87cec93fefa28a56ad2519777807f009ae37a4daf22f23c6ad2d49b86cb6119"
+  },
+  "source_digest": "f87cec93fefa28a56ad2519777807f009ae37a4daf22f23c6ad2d49b86cb6119",
+  "sources": {
+    "README.md": {
+      "sha256": "f87cec93fefa28a56ad2519777807f009ae37a4daf22f23c6ad2d49b86cb6119"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.BigOperators.Group.Finset.Basic\nimport Mathlib.Algebra.Polynomial.Eval.Defs\nimport Mathlib.Basic.Complex.Basic\nimport Mathlib.Data.Fintype.Card\nimport Mathlib.Data.Nat.Choose.Basic\nimport Mathlib.SetTheory.Cardinal.NatCard\n\nopen scoped BigOperators\n\n/-- An integral polymatroid rank function is normalized, monotone, and submodular. -/\ndef thawinrakIsPolymatroidRank {n : ℕ} (r : Finset (Fin n) → ℕ) : Prop :=\n  r ∅ = 0 ∧\n    (∀ A B : Finset (Fin n), A ⊆ B → r A ≤ r B) ∧\n    (∀ A B : Finset (Fin n), r (A ∪ B) + r (A ∩ B) ≤ r A + r B)\n\n/-- The affine dimension of the rank-inequality polytope is the number of\ncoordinates with positive singleton rank. Zero singleton rank forces a zero\ncoordinate, and the other coordinate unit vectors are feasible by monotonicity. -/\ndef thawinrakPolymatroidDimension {n : ℕ} (r : Finset (Fin n) → ℕ) : ℕ :=\n  (Finset.univ.filter fun i => 0 < r {i}).card\n\n/-- The lattice-point count in the `m`-th dilate. The singleton inequalities\nbound every coordinate and force the single point zero when `m = 0`. -/\nnoncomputable def thawinrakPolymatroidEhrhartCount {n : ℕ}\n    (r : Finset (Fin n) → ℕ) (m : ℕ) : ℕ :=\n  Nat.card {x : Fin n → ℕ //\n    ∀ A : Finset (Fin n), (∑ i ∈ A, x i) ≤ m * r A}\n\n/-- Multiply the lattice-point series by `(1 - t)^(d + 1)` and take the\ncoefficients through the affine dimension `d`, as in the Ehrhart numerator. -/\nnoncomputable def thawinrakPolymatroidHStar {n : ℕ}\n    (r : Finset (Fin n) → ℕ) : Polynomial ℤ :=\n  let d := thawinrakPolymatroidDimension r\n  ∑ k ∈ Finset.range (d + 1), Polynomial.monomial k\n    (∑ j ∈ Finset.range (k + 1),\n      (-1 : ℤ) ^ j * ((d + 1).choose j : ℤ) *\n        (thawinrakPolymatroidEhrhartCount r (k - j) : ℤ))\n\n/-- Thawinrak, arXiv:2612.13314v1, Conjecture 6.3 (p. 24). -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (r : Finset (Fin n) → ℕ), thawinrakIsPolymatroidRank r →\n    ∀ z : ℂ, (thawinrakPolymatroidHStar r).eval₂ (Int.castRingHom ℂ) z = 0 → z.im = 0\n",
+    "state": "preparing",
+    "target_digest": "f5e94037e90b00c246820f457b1c25d785de9bd6f7ad0fb5b1b51b94331d1b81"
+  },
+  "target_id": "proposition"
+}
