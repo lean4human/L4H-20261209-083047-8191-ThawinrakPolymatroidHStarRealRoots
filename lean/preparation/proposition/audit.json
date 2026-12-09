@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty ground set has only the empty subset and normalization forces rank zero there. On larger ground sets the axioms permit coordinates of zero singleton rank and ranks of lower-dimensional polytopes.",
+      "clause": "integral-polymatroid-rank",
+      "conclusion": "Every integral polymatroid has such a rank representation. Conversely, greedy increments along a chain of subsets give integral maximizers of linear objectives on P(r), so an admissible integer rank gives an integral polymatroid.",
+      "definitions": "For an admissible rank r, P(r) consists of nonnegative real vectors whose coordinate sum on every subset A is at most r(A). The Lean rank predicate states exactly the three axioms for this representation.",
+      "dependencies": "The standard rank representation uses the polymatroid greedy theorem. For a canonical rank recovered from an integral polymatroid, each subset rank is the maximum of its coordinate sum and is integral by vertex integrality.",
+      "hypotheses": "The empty rank is zero, inclusion implies the same ordering of ranks, and each union-plus-intersection rank sum is bounded by the sum of the original ranks. Natural-valued ranks enforce integral nonnegative ranks.",
+      "nonvacuity": "The zero rank is valid, as is the modular rank r(A) = Σ_{i∈A} a_i for any natural vector a. The latter yields the full family of origin-anchored boxes with integral side lengths.",
+      "quantifiers": "The target ranges over every finite cardinality n and every natural-valued rank on the subsets of Fin n. Relabeling the paper’s ground set [n] by Fin n preserves all subset operations.",
+      "scope_and_credit": "The rank formulation gives the standard meaning of integral polymatroid in Thawinrak’s Conjecture 6.3. The paper cites Edmonds and Welsh for polymatroids and introduces neither a graph hypothesis nor a magic-positivity hypothesis for this conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If every singleton rank vanishes, the only vector is zero and the filter is empty, giving dimension zero. If every singleton rank is positive, the dimension equals n.",
+      "clause": "affine-dimension",
+      "conclusion": "All vectors are supported on the positive-rank coordinates, and their unit vectors are feasible and linearly independent. These bounds give equality of the filter cardinality with affine dimension.",
+      "definitions": "The paper uses affine dimension. The polytope contains the origin, so its affine dimension is the dimension of the linear span of its vectors.",
+      "dependencies": "The dimension computation uses the subset-inequality description, monotonicity of the rank, and the fact that a positive natural rank is at least one.",
+      "hypotheses": "A zero singleton rank forces the corresponding coordinate to be zero by nonnegativity and the singleton inequality. For positive singleton rank, integrality and monotonicity give r(A) ≥ 1 on each subset containing that coordinate.",
+      "nonvacuity": "For the modular rank r(A) = 2 if A contains a fixed coordinate and 0 otherwise, P(r) is a segment and the filter has cardinality one even in larger ambient dimension.",
+      "quantifiers": "For each admissible rank, the filter checks every ground-set coordinate exactly once and counts those with strictly positive singleton rank.",
+      "scope_and_credit": "Thawinrak’s introduction and §2.1 use the polytope’s own dimension d in the Ehrhart series. The singleton formula is a consequence of the rank representation used by the frozen target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At m = 0 the singleton bounds force all coordinates to zero, and 0P(r) is the origin because P(r) is nonempty. For Fin 0 the unique empty vector is counted at every m.",
+      "clause": "lattice-dilate-count",
+      "conclusion": "The finite subtype is in bijection with mP(r) ∩ ℤⁿ by coordinate embedding. Thus Nat.card gives the required lattice-point count without an infinite-cardinality case.",
+      "definitions": "The subtype uses natural-valued coordinates to encode nonnegative lattice points. Its bound on A is the sum of those coordinates on A being at most m times r(A).",
+      "dependencies": "The match uses the polytope’s rank inequalities, nonnegative integral coordinates, and finiteness from the product of the singleton bounds. It uses the dilation convention of §2.1.",
+      "hypotheses": "For m > 0, a nonnegative lattice vector satisfies the scaled inequalities exactly when dividing by m gives a point of P(r). Each singleton gives the finite bound x_i ≤ m r({i}).",
+      "nonvacuity": "The zero vector satisfies all subset bounds for every m. For a one-coordinate interval [0,a] with a integral and positive, the formula counts ma+1 lattice points.",
+      "quantifiers": "For every natural dilation m, Nat.card counts the vectors satisfying the bound for each subset of Fin n. Each eligible lattice vector is represented once by its coordinates.",
+      "scope_and_credit": "The construction represents Thawinrak’s Ehrhart counts on pages 1 and 4 for arbitrary integral polymatroids. No graph-specific counting formula is required.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 0 the numerator coefficient is L(0) = 1. For d = 0 this is the whole numerator. Since j ≤ k, the natural subtraction k−j equals the intended index in the convolution.",
+      "clause": "ehrhart-numerator",
+      "conclusion": "For every admissible rank, each coefficient of the Lean polynomial equals the corresponding coefficient of h* in the paper’s series. The equality also holds when the degree is strictly less than d.",
+      "definitions": "Multiplying the Ehrhart series by (1−t)^(d+1) yields an integer coefficient at t^k equal to the convolution with terms (−1)^j binom(d+1,j) L(k−j). The Lean sum forms precisely these monomials.",
+      "dependencies": "The correspondence follows from the binomial theorem and the Ehrhart numerator series and degree bound on pages 1 and 4. Signed arithmetic and the lattice counts are cast into integers before the coefficient sum.",
+      "hypotheses": "The polytope is integral of affine dimension d. Under these hypotheses the paper states that the numerator is a polynomial of degree at most d, so there are no coefficients beyond the computed range.",
+      "nonvacuity": "The numerator is nonzero because its constant coefficient is 1. For the segment [0,2], one gets d = 1, L(0) = 1, L(1) = 3, and h* = 1+t.",
+      "quantifiers": "The outer sum includes exactly k = 0 through d. For each k, the inner sum includes exactly j = 0 through k, so all accessed lattice counts have nonnegative indices.",
+      "scope_and_credit": "This is the Ehrhart h*-polynomial from §2.1 and Conjecture 6.3. The paper separately defines the magic generating polynomial via Ehrhart coefficients in the basis t^i(1+t)^(d−i).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a point the numerator is constant 1 and there are no zeros, so the condition holds. A multiple root is tested by the same evaluation equation as a simple root.",
+      "clause": "universal-real-rootedness",
+      "conclusion": "The target asserts the positive direction of Conjecture 6.3. Its negation would require an admissible rank and a complex root of its h* with nonzero imaginary part.",
+      "definitions": "Int.castRingHom embeds the integer coefficients into the complex numbers, and eval₂ evaluates the numerator at z. A complex number lies on the real axis exactly when its imaginary coordinate vanishes.",
+      "dependencies": "This step depends on identification of the numerator and on ordinary complex polynomial evaluation with the integer embedding. It does not invoke a root theorem for any broader class.",
+      "hypotheses": "The antecedents are the integral polymatroid rank axioms and the single root equation h*(z) = 0. There is no restriction to full dimension, to magic-positive polytopes, or to polytopes containing the all-ones vector.",
+      "nonvacuity": "Admissible rank functions exist and some yield actual zeros. For the interval [0,2] the root −1 is real, so the implication has a true antecedent on an admissible input.",
+      "quantifiers": "For every n and every r satisfying the rank predicate, the final implication is required for every complex z. It imposes the condition on each evaluation zero, irrespective of multiplicity.",
+      "scope_and_credit": "The assertion belongs to Warut Thawinrak’s Conjecture 6.3 on page 24. His corollaries give subfamily results, and the fixed TrureTuring declaration for Conjecture 6.1 exhibits failure of magic positivity with a real-rooted h* numerator.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d4cac3508a0518e650b907682a311bbbf82ce5897132c7a30afd399d0cfa88f0",
+  "repository": "lean4human/L4H-20261209-083047-8191-ThawinrakPolymatroidHStarRealRoots",
+  "reviewer_operation": "site-review-jqUgPBsFzg27Om1sU8rfcbnpnhf8496VJDnxyN0WJ04",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Conjecture 6.3 on page 24 quantifies over every integral polymatroid in finite-dimensional real coordinate space and asserts that all h* roots are real. The rank inequalities represent that entire class. Zero singleton ranks determine the forced zero coordinates, and unit vectors in the other coordinates give the remaining affine dimension. For positive m, scaling the subset bounds is equivalent to taking the m-th dilate, and both definitions give the origin at m = 0. The resulting finite lattice counts recover the exact Ehrhart numerator by multiplying the generating series by (1−t)^(d+1) and applying its degree bound. The final implication tests every complex evaluation zero for imaginary part zero. This accounts for the source hypotheses and conclusion in both directions, including the cases with no full-dimensionality, all-ones or magic-positivity requirement.",
+  "source_digest": "f87cec93fefa28a56ad2519777807f009ae37a4daf22f23c6ad2d49b86cb6119",
+  "target_id": "proposition"
+}
